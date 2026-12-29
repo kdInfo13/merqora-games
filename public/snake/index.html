@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play Snake free | Merqora Games</title>
+    <meta name="description" content="Play Snake free in your browser with swipes or arrow keys. No sign-up, and your best score is saved.">
+    <link rel="icon" href="/favicon-32.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/snake/style.css">
+    <script type="module" src="/snake/game.js"></script>
+  </head>
+  <body>
+    <header><a href="/">Merqora Games</a></header>
+    <main class="game">
+      <h1>Snake</h1>
+      <p id="status" role="status"></p>
+      <div class="bar">
+        <span>Score <b id="score">0</b></span>
+        <span>Best <b id="best">0</b></span>
+        <button id="play" type="button">Start</button>
+      </div>
+      <canvas id="field" class="field" role="img" aria-label="Snake field"></canvas>
+      <div class="dpad" role="group" aria-label="Direction">
+        <button class="plain" type="button" data-turn="left" aria-label="Left">&larr;</button>
+        <button class="plain" type="button" data-turn="up" aria-label="Up">&uarr;</button>
+        <button class="plain" type="button" data-turn="down" aria-label="Down">&darr;</button>
+        <button class="plain" type="button" data-turn="right" aria-label="Right">&rarr;</button>
+      </div>
+      <p>Swipe on the field, use the buttons, or use the arrow keys. Space pauses.</p>
+      <noscript>This game needs JavaScript.</noscript>
+    </main>
+    <footer>Made by <a href="https://merqoraai.in">Merqora AI</a>, AI product descriptions for Shopify stores.</footer>
+  </body>
+</html>

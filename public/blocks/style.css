@@ -1,0 +1,21 @@
+.blocks { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; padding: 8px; border-radius: 14px; background: var(--line); touch-action: manipulation; }
+.blocks div { aspect-ratio: 1; border-radius: 5px; background: #ebe7f6; }
+.c1 { --c: #7c3aed; }
+.c2 { --c: #2563eb; }
+.c3 { --c: #0e7490; }
+.c4 { --c: #be185d; }
+.c5 { --c: #c2410c; }
+.c6 { --c: #15803d; }
+.blocks div.fill, .piece i { background: var(--c); }
+.blocks div.ghost { background: color-mix(in srgb, var(--c) 45%, #fff); }
+.blocks div.blocked { background: #fca5a5; }
+.blocks div.cleared { animation: clear 0.35s ease-out; }
+@keyframes clear { from { background: #fde047; transform: scale(1.1); } }
+.tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.tray button { display: grid; place-items: center; height: 116px; padding: 0; touch-action: none; user-select: none; }
+.tray button[aria-pressed="true"] { background: #e4dbfb; box-shadow: 0 0 0 2px var(--brand); }
+.tray .dragging { opacity: 0.25; }
+.piece { display: grid; gap: 2px; grid-auto-rows: var(--size, 18px); pointer-events: none; }
+.piece i { border-radius: 4px; }
+.piece.floating { position: fixed; z-index: 10; gap: 3px; }
+@media (prefers-reduced-motion: reduce) { .blocks div.cleared { animation: none; } }

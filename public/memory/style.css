@@ -1,0 +1,6 @@
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.cards button { min-width: 0; padding: 0; aspect-ratio: 1; border-radius: 12px; font-size: clamp(30px, 10vw, 44px); line-height: 1; touch-action: manipulation; }
+.cards .face { background: #fff; box-shadow: inset 0 0 0 2px var(--line); animation: turn 0.18s ease-out; }
+.cards .matched { background: #dcfce7; box-shadow: inset 0 0 0 2px #16a34a; }
+@keyframes turn { from { transform: scaleX(0.2); } }
+@media (prefers-reduced-motion: reduce) { .cards .face { animation: none; } }

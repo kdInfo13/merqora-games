@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play Sudoku free | Merqora Games</title>
+    <meta name="description" content="Play Sudoku free in your browser: easy, medium and hard puzzles, with notes. No sign-up, and you can continue where you left off.">
+    <link rel="icon" href="/favicon-32.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/sudoku/style.css">
+    <script type="module" src="/sudoku/game.js"></script>
+  </head>
+  <body>
+    <header><a href="/">Merqora Games</a></header>
+    <main class="game">
+      <h1>Sudoku</h1>
+      <p id="status" role="status"></p>
+      <div class="bar">
+        <select id="level" aria-label="Level">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+        <span>Time <b id="time">0:00</b></span>
+        <button id="new-game" type="button">New game</button>
+      </div>
+      <div id="grid" class="sudoku" role="group" aria-label="Sudoku grid"></div>
+      <div id="pad" class="pad" role="group" aria-label="Digits"></div>
+      <div class="tools">
+        <button id="undo" class="plain" type="button">Undo</button>
+        <button id="erase" class="plain" type="button">Erase</button>
+        <button id="notes" class="plain" type="button" aria-pressed="false">Notes</button>
+      </div>
+      <p>Pick a square, then a digit. On a keyboard, use the arrow keys, 1 to 9, and N for notes.</p>
+      <noscript>This game needs JavaScript.</noscript>
+    </main>
+    <footer>Made by <a href="https://merqoraai.in">Merqora AI</a>, AI product descriptions for Shopify stores.</footer>
+  </body>
+</html>
