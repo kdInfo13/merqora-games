@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Play Penalty Shootout free | Merqora Games</title>
+    <meta name="description" content="Play Penalty Shootout free in your browser. Score, save and beat five teams to win the cup. No sign-up, and your progress is saved.">
+    <link rel="icon" href="/favicon-32.png">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/arcade.css">
+    <link rel="stylesheet" href="/penalty/style.css">
+    <script type="module" src="/penalty/game.js"></script>
+  </head>
+  <body>
+    <header><a href="/">Merqora Games</a></header>
+    <main class="game arcade penalty">
+      <h1>Penalty Shootout</h1>
+      <div class="bar">
+        <div class="score"><span>You</span><b id="score">0 : 0</b><span id="rival">Computer</span></div>
+        <button id="sound" class="plain" type="button" aria-label="Sound" aria-pressed="true"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg></button>
+        <button id="pause" type="button" aria-label="Pause"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+      </div>
+      <div class="stage">
+        <canvas id="pitch" role="img" aria-label="Goal, seen from the penalty spot"></canvas>
+        <div id="panel" class="panel">
+          <div>
+            <h2 id="title" tabindex="-1">Penalty Shootout</h2>
+            <p id="text"></p>
+            <ul id="rounds" class="rounds"></ul>
+            <div id="actions" class="actions"></div>
+            <div id="levels" class="levels">
+              <span>Or play a quick match</span>
+              <button class="plain" type="button" data-level="easy">Easy</button>
+              <button class="plain" type="button" data-level="medium">Medium</button>
+              <button class="plain" type="button" data-level="hard">Hard</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+      <p>To shoot, drag from anywhere towards the goal and let go. Don&rsquo;t aim for too long, or you lose accuracy. To save, drag to move your gloves. On a keyboard, use the arrow keys, Space to shoot and P to pause.</p>
+      <noscript>This game needs JavaScript.</noscript>
+    </main>
+    <footer>Made by <a href="https://merqoraai.in">Merqora AI</a>, AI product descriptions for Shopify stores.</footer>
+  </body>
+</html>

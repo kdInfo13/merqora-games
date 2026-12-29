@@ -1,7 +1,8 @@
 import { loadProgress, saveProgress } from "../js/progress.js";
+import { hidePanel, showPanel } from "../js/panel.js";
 import { isInt } from "../js/random.js";
+import { play, unlock } from "../js/sound.js";
 import { CUP, H, keepInHalf, LEVELS, newMatch, step, STEP, W, WIN_SCORE } from "./logic.js";
-import { play, unlock } from "./sound.js";
 import { createView, MARGIN } from "./view.js";
 
 const GAME = "hockey";
@@ -42,32 +43,15 @@ function showScore() {
   $("rival").textContent = rival.name;
 }
 
-/* Panel: menu, pause and result */
+/* Menu, pause and result */
 
-function showPanel(title, text, actions, { cup = false, levels = false } = {}) {
+function stop(...panel) {
   running = false;
   caption = "";
-  $("title").textContent = title;
-  $("text").textContent = text;
-  $("rounds").hidden = !cup;
-  $("rounds").replaceChildren(...CUP.map((team, i) => {
-    const dot = document.createElement("li");
-    dot.className = i < progress.round ? "won" : i === progress.round ? "now" : "";
-    dot.setAttribute("aria-label", `${team.name}${i < progress.round ? ", beaten" : i === progress.round ? ", next" : ""}`);
-    return dot;
-  }));
-  $("actions").replaceChildren(...actions.map(([label, action], i) => {
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = i ? "plain" : "";
-    button.textContent = label;
-    button.addEventListener("click", action);
-    return button;
-  }));
-  $("levels").hidden = !levels;
-  $("panel").hidden = false;
-  $("pause").disabled = true;
+  showPanel(...panel);
 }
+
+const cup = () => ({ teams: CUP, round: progress.round });
 
 function menu() {
   const { cups, round } = progress;
@@ -75,7 +59,7 @@ function menu() {
   if (progress.match)
     actions.unshift([`Resume match (${progress.match.score.join(" : ")})`, () => start(progress.match.level, progress.match.score)]);
   const won = cups ? ` You have won the cup ${cups === 1 ? "once" : `${cups} times`}.` : "";
-  showPanel("Snow Hockey", `Next in the cup: ${CUP[round].name}. First to ${WIN_SCORE} goals wins.${won}`, actions, { cup: true, levels: true });
+  stop("Snow Hockey", `Next in the cup: ${CUP[round].name}. First to ${WIN_SCORE} goals wins.${won}`, actions, { cup: cup(), levels: true });
 }
 
 function start(newLevel, score) {
@@ -91,17 +75,15 @@ function start(newLevel, score) {
 
 function resume() {
   unlock();
-  $("panel").hidden = true;
-  $("pause").disabled = false;
+  hidePanel();
   held.clear();
   drag = null;
   running = true;
-  document.activeElement?.blur();
 }
 
 function pause() {
   if (!running) return;
-  showPanel("Paused", `You ${match.score.join(" : ")} ${rival.name}`, [["Continue", resume], ["Menu", menu]]);
+  stop("Paused", `You ${match.score.join(" : ")} ${rival.name}`, [["Continue", resume], ["Menu", menu]]);
 }
 
 function finish() {
@@ -111,15 +93,15 @@ function finish() {
   progress.match = null;
   sound(won ? "won" : "lost");
   if (won) view.celebrate();
-  if (level) showPanel(won ? "You win!" : "You lose", result, [["Play again", again], ["Menu", menu]]);
-  else if (!won) showPanel("So close!", `${result}. You keep your place in the cup.`, [["Try again", again], ["Menu", menu]], { cup: true });
+  if (level) stop(won ? "You win!" : "You lose", result, [["Play again", again], ["Menu", menu]]);
+  else if (!won) stop("So close!", `${result}. You keep your place in the cup.`, [["Try again", again], ["Menu", menu]], { cup: cup() });
   else if (progress.round === CUP.length - 1) {
     progress.cups++;
     progress.round = 0;
-    showPanel("You won the Snow Cup!", `${result}. Every team is beaten.`, [["Play the cup again", again], ["Menu", menu]]);
+    stop("You won the Snow Cup!", `${result}. Every team is beaten.`, [["Play the cup again", again], ["Menu", menu]]);
   } else {
     progress.round++;
-    showPanel("You win!", `${result}. Next: ${CUP[progress.round].name}.`, [["Next match", again], ["Menu", menu]], { cup: true });
+    stop("You win!", `${result}. Next: ${CUP[progress.round].name}.`, [["Next match", again], ["Menu", menu]], { cup: cup() });
   }
   save();
   $("status").textContent = `${$("title").textContent} ${$("text").textContent}`;

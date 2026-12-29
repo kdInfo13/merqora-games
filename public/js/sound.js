@@ -55,6 +55,13 @@ const SOUNDS = {
     hiss(2400, 0.06, 0.1 + 0.4 * volume);
   },
   wall: (power) => tone("sine", 190, 90, 0, 0.1, 0.05 + 0.3 * Math.min(1, power / 700)),
+  kick() {
+    tone("sine", 160, 60, 0, 0.12, 0.5);
+    hiss(900, 0.05, 0.25);
+  },
+  save: () => hiss(600, 0.12, 0.5),
+  post: () => tone("triangle", 980, 900, 0, 0.5, 0.25),
+  crowd: () => hiss(1000, 0.5, 0.35),
   whistle() {
     tone("square", 2100, 2200, 0, 0.12, 0.04);
     tone("square", 2100, 2250, 0.15, 0.22, 0.04);

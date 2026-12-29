@@ -7,19 +7,20 @@
     <meta name="description" content="Play Snow Hockey free in your browser. Beat five teams to win the Snow Cup. No sign-up, and your cup progress is saved.">
     <link rel="icon" href="/favicon-32.png">
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/arcade.css">
     <link rel="stylesheet" href="/hockey/style.css">
     <script type="module" src="/hockey/game.js"></script>
   </head>
   <body>
     <header><a href="/">Merqora Games</a></header>
-    <main class="game hockey">
+    <main class="game arcade hockey">
       <h1>Snow Hockey</h1>
       <div class="bar">
         <div class="score"><span>You</span><b id="score">0 : 0</b><span id="rival">Computer</span></div>
         <button id="sound" class="plain" type="button" aria-label="Sound" aria-pressed="true"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9a4 4 0 0 1 0 6"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9l5 6M22 9l-5 6"/></svg></button>
         <button id="pause" type="button" aria-label="Pause"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
       </div>
-      <div class="rink">
+      <div class="stage">
         <canvas id="ice" role="img" aria-label="Hockey rink, seen from above"></canvas>
         <div id="panel" class="panel">
           <div>
