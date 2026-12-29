@@ -1,0 +1,9 @@
+{
+  "name": "merqora-games",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8788 --directory public",
+    "test": "node --test"
+  }
+}
